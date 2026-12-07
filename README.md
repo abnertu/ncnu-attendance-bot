@@ -6,20 +6,39 @@
 
 實際送出預設關閉。請依實際出勤使用。
 
-## 安裝與登入
+## 功能
+
+- 讀取暨大差勤網站的個人行事曆與簽到退紀錄。
+- 每天建立一份計畫，內含隨機的簽到時間與簽退時間。
+- Windows 工作排程器每分鐘啟動工具。工具在計畫的時間簽到或簽退。
+- 實際送出預設關閉。唯讀指令無法送出。
+- 打卡成功後可寄出電子郵件通知。
+
+## 安裝
 
 需要 Windows 10/11、pnpm，以及 Node.js 24 以上。也支援 Node.js 20.19 以上的 20.x 版、22.13 以上的 22.x 版。
 
+Clone 此 repo，再安裝相依套件與 Chromium：
+
 ```powershell
+git clone https://github.com/abnertu/ncnu-attendance-bot.git
+cd ncnu-attendance-bot
 pnpm install
 pnpm exec playwright install chromium
+```
+
+## 使用
+
+先登入，再讀取網站：
+
+```powershell
 pnpm run login
 pnpm run sync
 ```
 
 在開啟的瀏覽器完成登入，再回到終端機按 Enter。登入狀態（Session）存於 `.auth/state.json`；過期後重新執行 `login`。工具不儲存帳號密碼。
 
-`sync` 讀取當月行事曆、今日是否上班及簽到退時間。先確認輸出正確，再啟用排程。
+`sync` 讀取當月行事曆、今日是否上班及簽到退時間。先確認輸出正確，再依[啟用排程](#啟用排程)啟用排程。
 
 ## 唯讀檢查與本機狀態
 
